@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <title>Budeš môj Valentín?</title>
+    <style>
+        body {
+            background-color: #fce4ec; /* Jemná ružová */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { color: #333; }
+        .buttons { margin-top: 30px; position: relative; }
+        
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: transform 0.2s;
+        }
+        #yesBtn { background-color: #e91e63; color: white; }
+        #noBtn {
+            background-color: #cfd8dc;
+            color: #333;
+            position: absolute; /* Dôležité pre pohyb */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1ZjRreGZ6Z3B6Z3B6Z3B6Z3B6Z3B6Z3B6Z3B6Z3B6Z3B6Z3B6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/26BRv0ThflsHCqfJA/giphy.gif" width="100">
+        <h1>Nirali, budeš môj Valentín?</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="alert('Vedel som to! ❤️')">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        // Funkcia, ktorá odsunie tlačidlo preč od kurzora
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+    </script>
+
+</body>
+</html>
